@@ -22,6 +22,7 @@ import org.elasticsearch.client.internal.Client;
 import org.elasticsearch.client.internal.IndicesAdminClient;
 import org.elasticsearch.cluster.metadata.MappingMetadata;
 import org.elasticsearch.cluster.service.ClusterService;
+import org.elasticsearch.core.TimeValue;
 import org.elasticsearch.injection.guice.Inject;
 import org.elasticsearch.common.settings.Settings;
 import org.elasticsearch.threadpool.ThreadPool;
@@ -66,7 +67,7 @@ public class TransportPutRewriterAction extends HandledTransportAction<PutRewrit
 
         final IndicesAdminClient indicesClient = client.admin().indices();
 
-        indicesClient.prepareGetMappings(QUERQY_INDEX_NAME).execute(new ActionListener<GetMappingsResponse>() {
+        indicesClient.prepareGetMappings(TimeValue.THIRTY_SECONDS, QUERQY_INDEX_NAME).execute(new ActionListener<GetMappingsResponse>() {
 
             @Override
             public void onResponse(final GetMappingsResponse getMappingsResponse) {
